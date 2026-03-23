@@ -1,0 +1,27 @@
+stages:
+  train:
+    cmd: python -m classifier.train_classifier
+    deps:
+      - classifier/train_classifier.py
+      - data/train/
+    params:
+      - train.lr
+      - train.batch_size
+      - train.num_epoch
+      - train.model_dir
+    outs:
+      - deployment/model/model.onnx
+      - deployment/model/model.pt
+
+  eval:
+    cmd: python -m classifier.eval_classifier
+    deps:
+      - classifier/eval_classifier.py
+      - deployment/model/model.onnx
+      - data/eval/
+    params:
+      - eval.batch_size
+      - eval.model_dir
+      - eval.output_dir
+    outs:
+      - deployment/model/metrics.csv

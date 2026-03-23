@@ -1,0 +1,6 @@
+/data
+/rawdata
+test.ipynb
+.env
+.env.*
+/models

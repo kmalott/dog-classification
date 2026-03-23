@@ -1,0 +1,9 @@
+Beagle
+Border Collie
+Boxer
+Chihuahua
+Cocker Spaniel
+Golden Retriever
+Pug
+Rottweiler
+Standard Poodle
